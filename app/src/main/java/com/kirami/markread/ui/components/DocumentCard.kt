@@ -1,6 +1,6 @@
 package com.kirami.markread.ui.components
 
-import androidx.compose.foundation.clickable
+import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,7 +42,7 @@ fun DocumentCard(
     onClick: () -> Unit,
     onDelete: () -> Unit,
     searchQuery: String = "",
-    modifier: Modifier = Modifier
+    @SuppressLint("ModifierParameter") modifier: Modifier = Modifier
 ) {
     Card(
         onClick = onClick,

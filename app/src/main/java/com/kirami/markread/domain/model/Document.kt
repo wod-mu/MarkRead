@@ -10,8 +10,6 @@ data class Document(
     val fileSize: Long = 0L,
     val createdAt: Long = System.currentTimeMillis()
 ) {
-    val isRead: Boolean
-        get() = readingProgress > 0f
 
     val formattedSize: String
         get() {
@@ -22,6 +20,4 @@ data class Document(
             }
         }
 
-    val readingProgressPercent: Int
-        get() = (readingProgress * 100).toInt()
 }

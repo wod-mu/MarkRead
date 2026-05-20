@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 
 object ThemeState {
     var isDark by mutableStateOf(false)
@@ -17,7 +18,7 @@ object ThemeState {
 
     fun set(context: Context, mode: String) {
         context.getSharedPreferences("markread_prefs", Context.MODE_PRIVATE)
-            .edit().putString("theme_mode", mode).apply()
+            .edit { putString("theme_mode", mode) }
         isDark = resolve(mode, context)
     }
 

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 
 object LanguageState {
     var current by mutableStateOf("zh")
@@ -16,7 +17,7 @@ object LanguageState {
 
     fun set(context: Context, lang: String) {
         context.getSharedPreferences("markread_prefs", Context.MODE_PRIVATE)
-            .edit().putString("language", lang).apply()
+            .edit { putString("language", lang) }
         current = lang
     }
 }

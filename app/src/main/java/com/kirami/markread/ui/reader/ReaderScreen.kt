@@ -17,9 +17,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.FormatSize
-import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.CircularProgressIndicator
@@ -77,6 +77,7 @@ fun ReaderScreen(
 
     ModalNavigationDrawer(
         drawerState = drawerState,
+        gesturesEnabled = false,
         drawerContent = {
             ModalDrawerSheet(modifier = Modifier.width(280.dp)) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -112,12 +113,12 @@ fun ReaderScreen(
                     title = { Text(uiState.document?.title ?: AppStrings.reading, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = onNavigateBack) {
-                            Icon(Icons.Default.ArrowBack, AppStrings.back)
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, AppStrings.back)
                         }
                     },
                     actions = {
                         IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                            Icon(Icons.Default.List, AppStrings.toc)
+                            Icon(Icons.AutoMirrored.Filled.List, AppStrings.toc)
                         }
                         uiState.document?.let { doc ->
                             IconButton(onClick = {
@@ -189,7 +190,6 @@ fun ReaderScreen(
                         fontSize = uiState.fontSize,
                         lineSpacing = uiState.lineSpacing,
                         backgroundColor = bgColor,
-                        scrollTargetCharOffset = null,
                         scrollToHeading = uiState.scrollTargetHeading,
                         initialScrollProgress = uiState.initialScrollProgress,
                         onScrollProgress = { viewModel.onReadingProgressChange(it) }

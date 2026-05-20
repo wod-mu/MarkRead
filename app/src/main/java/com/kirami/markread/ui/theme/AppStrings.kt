@@ -14,7 +14,6 @@ object AppStrings {
     val noDocuments get() = t("还没有文档\n点击右下角 + 导入", "No documents yet\nTap + to import")
     val noResults get() = t("没有找到匹配的文档", "No matching documents")
     val searchPlaceholder get() = t("搜索文档...", "Search documents...")
-    val loadFailed get() = t("加载失败", "Load failed")
 
     // Reader
     val reading get() = t("阅读", "Reading")

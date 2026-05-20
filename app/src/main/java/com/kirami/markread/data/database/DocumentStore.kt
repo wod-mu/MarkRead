@@ -211,7 +211,7 @@ def hello():
 
     fun getAllDocuments(): Flow<List<DocumentEntity>> = documentsFlow
 
-    suspend fun getDocumentById(id: String): DocumentEntity? {
+    fun getDocumentById(id: String): DocumentEntity? {
         return documentsFlow.value.find { it.id == id }
     }
 

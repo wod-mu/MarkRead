@@ -49,14 +49,14 @@ class DocumentUseCaseTest {
         fakeRepo.updateReadingProgress("1", 0.5f)
 
         val doc = getDocumentUseCase("1")
-        assertEquals(0.5f, doc?.readingProgress, 0.01f)
+        assertEquals(0.5f, doc?.readingProgress ?: 0f, 0.01f)
     }
 
     private class FakeDocumentRepository : DocumentRepository {
         private val docs = MutableStateFlow<List<Document>>(emptyList())
 
         fun addDocument(doc: Document) {
-            docs.value = docs.value + doc
+            docs.value += doc
         }
 
         override fun getAllDocuments() = docs

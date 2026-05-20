@@ -76,10 +76,6 @@ class ReaderViewModel(
         _uiState.update { it.copy(scrollTargetHeading = item.title) }
     }
 
-    fun onScrollTargetConsumed() {
-        _uiState.update { it.copy(scrollTargetHeading = null, initialScrollProgress = 0f) }
-    }
-
     fun onFontSizeChange(size: Float) {
         _uiState.update { it.copy(fontSize = size.coerceIn(12f, 24f)) }
     }
